@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Tent - Coffee Personality Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #f5f5f5;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .print-btn {
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .print-btn:hover {
+            background: #40916c;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .print-btn { display: none; }
+            .instructions { display: none; }
+            .tent-wrapper {
+                page-break-after: always;
+            }
+        }
+
+        .instructions {
+            max-width: 500px;
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .instructions h2 {
+            font-size: 18px;
+            margin-bottom: 12px;
+            color: #1a1512;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .tent-wrapper {
+            background: white;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Table tent: 4" x 6" */
+        .table-tent {
+            width: 4in;
+            height: 6in;
+            background: linear-gradient(180deg, #1a1512 0%, #2a2320 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.4in;
+            color: white;
+        }
+
+        .tent-logo {
+            font-size: 10px;
+            font-weight: 600;
+            color: #a89f97;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .tent-content {
+            text-align: center;
+        }
+
+        .tent-emoji {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .tent-headline {
+            font-size: 28px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .tent-headline .highlight {
+            color: #52b788;
+        }
+
+        .tent-subhead {
+            font-size: 14px;
+            color: #a89f97;
+            line-height: 1.4;
+            margin-bottom: 24px;
+        }
+
+        .tent-cta {
+            background: #2d6a4f;
+            color: #f5ebe0;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        .tent-qr-placeholder {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+        }
+
+        .tent-qr-placeholder span {
+            font-size: 10px;
+            color: #666;
+            text-align: center;
+        }
+
+        .tent-footer {
+            text-align: center;
+        }
+
+        .tent-bonus {
+            background: rgba(82, 183, 136, 0.2);
+            border: 1px solid #52b788;
+            border-radius: 8px;
+            padding: 10px 16px;
+            font-size: 12px;
+            color: #52b788;
+            font-weight: 600;
+        }
+
+        /* Side 2 - upside down for folding */
+        .table-tent.side-2 {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">Print Table Tents</button>
+
+    <div class="instructions">
+        <h2>Printing Instructions</h2>
+        <ol>
+            <li>Print on cardstock (80lb+ recommended)</li>
+            <li>Cut along the edges</li>
+            <li>Fold in half so both sides face out</li>
+            <li>Place on tables and counters</li>
+        </ol>
+        <p style="margin-top: 12px; font-size: 13px; color: #666;">
+            Note: Replace the QR placeholder with an actual QR code linking to the quiz in your app.
+        </p>
+    </div>
+
+    <!-- Side 1 -->
+    <div class="tent-wrapper">
+        <div class="table-tent">
+            <div class="tent-logo">Basecamp Coffee</div>
+
+            <div class="tent-content">
+                <div class="tent-emoji">☕</div>
+                <div class="tent-headline">
+                    What's your<br><span class="highlight">coffee personality?</span>
+                </div>
+                <div class="tent-subhead">
+                    Take our 90-second quiz<br>and find your perfect drink
+                </div>
+                <div class="tent-qr-placeholder">
+                    <span>QR CODE<br>HERE</span>
+                </div>
+                <div class="tent-cta">Scan to find out</div>
+            </div>
+
+            <div class="tent-footer">
+                <div class="tent-bonus">+ Get 2X points on your match</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Side 2 (identical, prints upside down for folding) -->
+    <div class="tent-wrapper">
+        <div class="table-tent side-2">
+            <div class="tent-logo">Basecamp Coffee</div>
+
+            <div class="tent-content">
+                <div class="tent-emoji">☕</div>
+                <div class="tent-headline">
+                    What's your<br><span class="highlight">coffee personality?</span>
+                </div>
+                <div class="tent-subhead">
+                    Take our 90-second quiz<br>and find your perfect drink
+                </div>
+                <div class="tent-qr-placeholder">
+                    <span>QR CODE<br>HERE</span>
+                </div>
+                <div class="tent-cta">Scan to find out</div>
+            </div>
+
+            <div class="tent-footer">
+                <div class="tent-bonus">+ Get 2X points on your match</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

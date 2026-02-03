@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Personality Quiz - Quick Reference</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        @page {
+            size: letter;
+            margin: 0.5in;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 11px;
+            line-height: 1.4;
+            color: #1a1512;
+            background: white;
+            padding: 20px;
+            max-width: 8.5in;
+            margin: 0 auto;
+        }
+
+        @media print {
+            body { padding: 0; }
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #2d6a4f;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+
+        .header h1 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #2d6a4f;
+        }
+
+        .header .subtitle {
+            font-size: 12px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .logo {
+            font-size: 11px;
+            font-weight: 700;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #2d6a4f;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Personalities Grid */
+        .personalities {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .personality-card {
+            background: #f8f6f4;
+            border-radius: 8px;
+            padding: 12px;
+            border-left: 4px solid #2d6a4f;
+        }
+
+        .personality-card h3 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1a1512;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .personality-card .drink {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d6a4f;
+            margin-bottom: 2px;
+        }
+
+        .personality-card .tagline {
+            font-size: 10px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .personality-card .vibe {
+            font-size: 10px;
+            color: #444;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #ddd;
+        }
+
+        /* Two column layout */
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        /* POS Example */
+        .pos-example {
+            background: #1a1512;
+            color: #52b788;
+            font-family: monospace;
+            padding: 10px 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        /* Talking Points */
+        .talking-point {
+            background: #f0fdf4;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 8px;
+        }
+
+        .talking-point .scenario {
+            font-size: 10px;
+            font-weight: 700;
+            color: #2d6a4f;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .talking-point .script {
+            font-size: 11px;
+            color: #333;
+            font-style: italic;
+        }
+
+        /* Do's and Don'ts */
+        .dos-donts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .do-box, .dont-box {
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 10px;
+        }
+
+        .do-box {
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+        }
+
+        .do-box h4 {
+            color: #166534;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .dont-box {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+        }
+
+        .dont-box h4 {
+            color: #991b1b;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .do-box li, .dont-box li {
+            margin-left: 14px;
+            margin-bottom: 3px;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #666;
+        }
+
+        .footer strong {
+            color: #2d6a4f;
+        }
+
+        /* Print button - hide on print */
+        .print-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .print-btn:hover {
+            background: #40916c;
+        }
+
+        @media print {
+            .print-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn" onclick="window.print()">Print / Save PDF</button>
+
+    <div class="header">
+        <div>
+            <h1>Coffee Personality Quiz</h1>
+            <div class="subtitle">Quick Reference Card</div>
+        </div>
+        <div class="logo">Basecamp Coffee</div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">The 4 Personalities</div>
+        <div class="personalities">
+            <div class="personality-card">
+                <h3>🧘 Zen Minimalist</h3>
+                <div class="drink">Black Coffee, Single Origin</div>
+                <div class="tagline">"Simple. Clean. Perfect."</div>
+                <div class="vibe">Orders same thing every time. Appreciates simplicity.</div>
+            </div>
+            <div class="personality-card">
+                <h3>🦋 Social Butterfly</h3>
+                <div class="drink">Cappuccino</div>
+                <div class="tagline">"Coffee is better with company"</div>
+                <div class="vibe">Always chatting. Asks how your day is going.</div>
+            </div>
+            <div class="personality-card">
+                <h3>🦉 Night Owl</h3>
+                <div class="drink">Red Eye (coffee + espresso shot)</div>
+                <div class="tagline">"Sleep is optional"</div>
+                <div class="vibe">Needs the strong stuff. Might look a little tired.</div>
+            </div>
+            <div class="personality-card">
+                <h3>🍫 Indulgent Treat</h3>
+                <div class="drink">Mocha with Whip</div>
+                <div class="tagline">"Coffee is dessert"</div>
+                <div class="vibe">Gets the whip. Treats coffee as a moment of joy.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="two-col">
+        <div class="section">
+            <div class="section-title">What You'll See at POS</div>
+            <div class="pos-example">
+                MARCUS CHEN - Night Owl 🦉<br>
+                Offer: 2X points on Red Eye
+            </div>
+            <p style="font-size: 10px; color: #666; margin-top: 6px;">
+                Personality badge appears when member scans app. Mention the offer if you see one!
+            </p>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Quick Scripts</div>
+            <div class="talking-point">
+                <div class="scenario">If they ask about loyalty:</div>
+                <div class="script">"Have you tried the Coffee Personality Quiz? It's in the app - takes a minute, tells you which drink matches your vibe."</div>
+            </div>
+            <div class="talking-point">
+                <div class="scenario">If you see their personality:</div>
+                <div class="script">"Hey [name]! Going with your [personality drink] today?"</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">Do's and Don'ts</div>
+        <div class="dos-donts">
+            <div class="do-box">
+                <h4>✓ Do</h4>
+                <ul>
+                    <li>Mention it naturally when it fits</li>
+                    <li>Use their personality to personalize</li>
+                    <li>Have fun with the names</li>
+                    <li>Share your own result if asked</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <h4>✗ Don't</h4>
+                <ul>
+                    <li>Push it on every customer</li>
+                    <li>Make anyone feel judged</li>
+                    <li>Force it when people just want coffee</li>
+                    <li>Overthink it - keep it light!</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div><strong>Questions?</strong> Ask your manager or check team Slack</div>
+        <div><strong>Haven't taken the quiz?</strong> Try it in the Basecamp app!</div>
+    </div>
+</body>
+</html>

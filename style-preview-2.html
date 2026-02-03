@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style 2: Minimal & Clean</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            background: #fafafa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            text-align: center;
+            max-width: 480px;
+        }
+        .style-label {
+            color: #999;
+            font-size: 12px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 60px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 50px 40px;
+            border: 1px solid #eee;
+        }
+        .question {
+            font-size: 20px;
+            font-weight: 400;
+            color: #222;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .answer {
+            background: white;
+            color: #333;
+            padding: 16px 24px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+        .answer:hover {
+            border-color: #222;
+            background: #fafafa;
+        }
+        .progress {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            font-size: 13px;
+            color: #999;
+        }
+        .progress span { color: #222; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="style-label">Style 2: Minimal & Clean</div>
+        <div class="card">
+            <div class="question">What's your ideal way to spend a Saturday morning?</div>
+            <div class="answers">
+                <button class="answer">Sleeping in until noon</button>
+                <button class="answer">Brunch with friends</button>
+                <button class="answer">Quiet meditation & reading</button>
+                <button class="answer">Treating myself to something sweet</button>
+            </div>
+            <div class="progress">
+                <span>2</span> of 5
+            </div>
+        </div>
+    </div>
+</body>
+</html>

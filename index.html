@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Personality Quiz | Basecamp Coffee</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-dark: #1a1512;
+            --bg-card: #2a2320;
+            --bg-card-hover: #352f2b;
+            --accent: #2d6a4f;
+            --accent-light: #40916c;
+            --accent-glow: #52b788;
+            --text-primary: #faf6f1;
+            --text-secondary: #a89f97;
+            --text-muted: #6b635c;
+            --border: #3d3632;
+            --cream: #f5ebe0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+        }
+
+        /* Screens */
+        .screen { display: none; }
+        .screen.active { display: block; animation: fadeIn 0.3s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Start Screen */
+        .start-screen {
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .highlight {
+            color: var(--accent-glow);
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--cream);
+            border: none;
+            padding: 18px 48px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-light);
+            transform: scale(1.02);
+        }
+
+        /* Quiz Screen */
+        .quiz-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            padding: 8px 12px;
+            margin-right: 16px;
+            border-radius: 8px;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .back-btn:hover {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+
+        .back-btn:disabled {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .progress-bar {
+            display: flex;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .progress-segment {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+
+        .progress-segment.completed {
+            background: var(--accent-glow);
+        }
+
+        .progress-segment.current {
+            background: var(--accent);
+        }
+
+        .question-number {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent-glow);
+            margin-bottom: 16px;
+        }
+
+        .question-text {
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 32px;
+        }
+
+        .answers {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .answer-btn {
+            background: var(--bg-card);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            padding: 20px 24px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .answer-btn:hover {
+            border-color: var(--accent);
+            background: var(--bg-card-hover);
+        }
+
+        .answer-btn.selected {
+            border-color: var(--accent-glow);
+            background: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .answer-btn .emoji {
+            font-size: 24px;
+        }
+
+        /* Results Screen */
+        .results-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .results-celebration {
+            font-size: 48px;
+            margin-bottom: 16px;
+            animation: bounce 0.6s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .results-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .results-subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .result-card {
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 24px;
+            margin-bottom: 16px;
+            animation: slideUp 0.4s ease backwards;
+        }
+
+        .result-card:nth-child(1) { animation-delay: 0.1s; }
+        .result-card:nth-child(2) { animation-delay: 0.2s; }
+        .result-card:nth-child(3) { animation-delay: 0.3s; }
+        .result-card:nth-child(4) { animation-delay: 0.4s; }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-card.primary {
+            border: 2px solid var(--accent-glow);
+        }
+
+        .result-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .result-personality {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .result-percentage {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--accent-glow);
+        }
+
+        .result-bar-bg {
+            background: var(--border);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .result-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+            border-radius: 4px;
+            transition: width 0.8s ease-out;
+        }
+
+        .result-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 16px;
+        }
+
+        .result-coffee {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .result-tagline {
+            color: var(--text-secondary);
+            font-style: italic;
+        }
+
+        /* Loyalty CTA */
+        .loyalty-cta {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 20px;
+            padding: 28px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .loyalty-cta h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--cream);
+        }
+
+        .loyalty-cta p {
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .loyalty-cta .btn-primary {
+            background: var(--cream);
+            color: var(--accent);
+            padding: 14px 32px;
+        }
+
+        .loyalty-cta .btn-primary:hover {
+            background: #fff;
+            transform: scale(1.02);
+        }
+
+        .points-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--cream);
+        }
+
+        /* Share Section */
+        .share-section {
+            text-align: center;
+            margin-top: 32px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border);
+        }
+
+        .share-text {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent-glow);
+            border: 2px solid var(--accent);
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--cream);
+        }
+
+        .btn-tertiary {
+            background: var(--bg-card);
+            color: var(--text-secondary);
+            border: none;
+            padding: 14px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-tertiary:hover {
+            background: var(--bg-card-hover);
+            color: var(--text-primary);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-card);
+            color: var(--text-primary);
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            transition: transform 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Badge for primary result */
+        .primary-badge {
+            background: var(--accent-glow);
+            color: var(--bg-dark);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <div class="start-screen">
+                <div class="logo">Basecamp Coffee</div>
+                <h1 class="hero-title">
+                    What's your<br><span class="highlight">coffee personality?</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Answer 6 quick questions and discover the perfect drink for your vibe.
+                </p>
+                <button class="btn-primary" onclick="startQuiz()">Find Out</button>
+            </div>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <button class="back-btn" id="back-btn" onclick="goBack()">← Back</button>
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div class="question-number" id="question-number"></div>
+            <div class="question-text" id="question-text"></div>
+            <div class="answers" id="answers"></div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen">
+            <div class="results-header">
+                <div class="results-celebration">☕</div>
+                <h2 class="results-title">Your Coffee DNA</h2>
+                <p class="results-subtitle">Here's what your answers reveal</p>
+            </div>
+            <div id="results-container"></div>
+            <div id="loyalty-cta-container"></div>
+            <div class="share-section">
+                <p class="share-text">Share your results with friends</p>
+                <div class="share-buttons">
+                    <button class="btn-secondary" onclick="shareResults()">Share</button>
+                    <button class="btn-tertiary" onclick="restartQuiz()">Take Again</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // Quiz Data
+        const questions = [
+            {
+                text: "What's your ideal Saturday morning?",
+                answers: [
+                    { emoji: "🌙", text: "Sleeping in until noon", type: "nightOwl" },
+                    { emoji: "👯", text: "Brunch with friends", type: "socialButterfly" },
+                    { emoji: "🧘", text: "Quiet meditation & reading", type: "zenMinimalist" },
+                    { emoji: "🍫", text: "Treating myself to something sweet", type: "indulgentTreat" }
+                ]
+            },
+            {
+                text: "Pick a superpower:",
+                answers: [
+                    { emoji: "🦉", text: "Night vision", type: "nightOwl" },
+                    { emoji: "🗣️", text: "Mind reading (to know what people really think)", type: "socialButterfly" },
+                    { emoji: "🧘", text: "Perfect inner peace, always", type: "zenMinimalist" },
+                    { emoji: "✨", text: "Instant dessert summoning", type: "indulgentTreat" }
+                ]
+            },
+            {
+                text: "What's your Netflix vibe?",
+                answers: [
+                    { emoji: "🌙", text: "Binge-watching until 3am", type: "nightOwl" },
+                    { emoji: "📺", text: "Watch parties with friends", type: "socialButterfly" },
+                    { emoji: "🎬", text: "One thoughtfully chosen film", type: "zenMinimalist" },
+                    { emoji: "🍿", text: "Comfort rewatches with snacks", type: "indulgentTreat" }
+                ]
+            },
+            {
+                text: "Pick a travel style:",
+                answers: [
+                    { emoji: "🌃", text: "Nightlife and late dinners", type: "nightOwl" },
+                    { emoji: "🎉", text: "Group tours and meeting locals", type: "socialButterfly" },
+                    { emoji: "🏔️", text: "Solo retreat in nature", type: "zenMinimalist" },
+                    { emoji: "🏨", text: "Luxury hotel with room service", type: "indulgentTreat" }
+                ]
+            },
+            {
+                text: "Your desk at work looks like:",
+                answers: [
+                    { emoji: "☕", text: "Multiple coffee cups from all-nighters", type: "nightOwl" },
+                    { emoji: "📸", text: "Photos of friends everywhere", type: "socialButterfly" },
+                    { emoji: "🪴", text: "One plant, nothing else", type: "zenMinimalist" },
+                    { emoji: "🍬", text: "A secret snack drawer", type: "indulgentTreat" }
+                ]
+            },
+            {
+                text: "Pick a Harry Potter house vibe:",
+                answers: [
+                    { emoji: "🐍", text: "Slytherin (ambitious, up late plotting)", type: "nightOwl" },
+                    { emoji: "🦡", text: "Hufflepuff (loyal, loves community)", type: "socialButterfly" },
+                    { emoji: "🦅", text: "Ravenclaw (thoughtful, wise)", type: "zenMinimalist" },
+                    { emoji: "🦁", text: "Gryffindor (bold, lives large)", type: "indulgentTreat" }
+                ]
+            }
+        ];
+
+        const personalities = {
+            zenMinimalist: {
+                name: "Zen Minimalist",
+                coffee: "Black Coffee, Single Origin",
+                tagline: "Simple. Clean. Perfect.",
+                image: "public/images/zen-minimalist.jpg",
+                emoji: "🧘"
+            },
+            socialButterfly: {
+                name: "Social Butterfly",
+                coffee: "Cappuccino",
+                tagline: "Coffee is better with company",
+                image: "public/images/social-butterfly.jpg",
+                emoji: "🦋"
+            },
+            nightOwl: {
+                name: "Night Owl",
+                coffee: "Red Eye (coffee + espresso shot)",
+                tagline: "Sleep is optional",
+                image: "public/images/night-owl.jpg",
+                emoji: "🦉"
+            },
+            indulgentTreat: {
+                name: "Indulgent Treat",
+                coffee: "Mocha with Whip",
+                tagline: "Coffee is dessert",
+                image: "public/images/indulgent-treat.jpg",
+                emoji: "🍫"
+            }
+        };
+
+        // State
+        let currentQuestion = 0;
+        let scores = {
+            zenMinimalist: 0,
+            socialButterfly: 0,
+            nightOwl: 0,
+            indulgentTreat: 0
+        };
+        let answerHistory = [];
+        let topResult = null;
+
+        // Functions
+        function startQuiz() {
+            currentQuestion = 0;
+            scores = { zenMinimalist: 0, socialButterfly: 0, nightOwl: 0, indulgentTreat: 0 };
+            answerHistory = [];
+            showScreen('quiz-screen');
+            renderQuestion();
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function renderQuestion() {
+            const question = questions[currentQuestion];
+
+            // Back button
+            document.getElementById('back-btn').disabled = currentQuestion === 0;
+
+            // Progress bar
+            const progressHtml = questions.map((_, i) => {
+                let className = 'progress-segment';
+                if (i < currentQuestion) className += ' completed';
+                else if (i === currentQuestion) className += ' current';
+                return `<div class="${className}"></div>`;
+            }).join('');
+            document.getElementById('progress-bar').innerHTML = progressHtml;
+
+            // Question
+            document.getElementById('question-number').textContent = `Question ${currentQuestion + 1} of ${questions.length}`;
+            document.getElementById('question-text').textContent = question.text;
+
+            // Answers (shuffled, but consistent for same question)
+            const shuffledAnswers = [...question.answers].sort(() => Math.random() - 0.5);
+            const answersHtml = shuffledAnswers.map((answer, idx) =>
+                `<button class="answer-btn" data-type="${answer.type}" data-idx="${idx}" onclick="selectAnswer(this, '${answer.type}')">
+                    <span class="emoji">${answer.emoji}</span>
+                    <span>${answer.text}</span>
+                </button>`
+            ).join('');
+            document.getElementById('answers').innerHTML = answersHtml;
+        }
+
+        function selectAnswer(btn, type) {
+            // Disable all buttons
+            document.querySelectorAll('.answer-btn').forEach(b => b.style.pointerEvents = 'none');
+
+            // Show selection
+            btn.classList.add('selected');
+
+            // Record answer
+            scores[type]++;
+            answerHistory.push({ question: currentQuestion, type });
+
+            // Advance after brief delay
+            setTimeout(() => {
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            }, 300);
+        }
+
+        function goBack() {
+            if (currentQuestion > 0 && answerHistory.length > 0) {
+                const lastAnswer = answerHistory.pop();
+                scores[lastAnswer.type]--;
+                currentQuestion--;
+                renderQuestion();
+            }
+        }
+
+        function showResults() {
+            showScreen('results-screen');
+
+            // Calculate percentages
+            const total = Object.values(scores).reduce((a, b) => a + b, 0);
+            const results = Object.entries(scores)
+                .map(([type, score]) => ({
+                    type,
+                    score,
+                    percentage: Math.round((score / total) * 100)
+                }))
+                .filter(r => r.percentage > 0) // Only show non-zero results
+                .sort((a, b) => b.percentage - a.percentage);
+
+            topResult = results[0];
+
+            // Render results
+            const resultsHtml = results.map((result, index) => {
+                const personality = personalities[result.type];
+                const isPrimary = index === 0;
+
+                return `
+                    <div class="result-card ${isPrimary ? 'primary' : ''}">
+                        <div class="result-card-header">
+                            <div>
+                                ${isPrimary ? '<span class="primary-badge">Your Top Match</span>' : ''}
+                                <div class="result-personality">${isPrimary ? "You're a " : ""}${personality.name}</div>
+                            </div>
+                            <div class="result-percentage">${result.percentage}%</div>
+                        </div>
+                        <div class="result-bar-bg">
+                            <div class="result-bar-fill" style="width: 0%;" data-width="${result.percentage}%"></div>
+                        </div>
+                        ${isPrimary ? `<img src="${personality.image}" alt="${personality.name}" class="result-image" onerror="this.style.display='none'">` : ''}
+                        <div class="result-coffee">${personality.coffee}</div>
+                        <div class="result-tagline">"${personality.tagline}"</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('results-container').innerHTML = resultsHtml;
+
+            // Loyalty CTA
+            const topPersonality = personalities[topResult.type];
+            document.getElementById('loyalty-cta-container').innerHTML = `
+                <div class="loyalty-cta">
+                    <span class="points-badge">+50 BONUS POINTS</span>
+                    <h3>Claim Your ${topPersonality.name} Drink</h3>
+                    <p>Order a ${topPersonality.coffee} this week and earn 2X points on us.</p>
+                    <button class="btn-primary" onclick="claimOffer()">Claim in App</button>
+                </div>
+            `;
+
+            // Animate bars
+            setTimeout(() => {
+                document.querySelectorAll('.result-bar-fill').forEach(bar => {
+                    bar.style.width = bar.dataset.width;
+                });
+            }, 100);
+        }
+
+        function claimOffer() {
+            showToast("Opening Basecamp Rewards app...");
+            // In production: deep link to app
+            // window.location.href = 'basecamp://rewards/claim-personality-drink';
+        }
+
+        function shareResults() {
+            const personality = personalities[topResult.type];
+            const shareText = `I'm a ${personality.name}! ☕ My coffee match: ${personality.coffee}. Take the quiz and find your coffee personality at Basecamp Coffee!`;
+            const shareUrl = window.location.href;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'My Coffee Personality',
+                    text: shareText,
+                    url: shareUrl
+                }).catch(() => {
+                    copyToClipboard(shareText + '\n' + shareUrl);
+                });
+            } else {
+                copyToClipboard(shareText + '\n' + shareUrl);
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast("Copied to clipboard!");
+            }).catch(() => {
+                showToast("Couldn't copy - try again");
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+    </script>
+</body>
+</html>
